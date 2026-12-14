@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
 
 export default async function NotFound() {
@@ -16,7 +17,7 @@ export default async function NotFound() {
         href={`/${locale}`}
         className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 font-semibold text-background transition-colors hover:bg-accent-hover"
       >
-        {t.cta} <span aria-hidden="true">↗</span>
+        {t.cta} <FiArrowUpRight aria-hidden="true" className="size-5" />
       </a>
     </main>
   );

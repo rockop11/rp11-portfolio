@@ -1,3 +1,4 @@
+import { FiArrowUpRight } from "react-icons/fi";
 import { getDictionary } from "@/i18n/getDictionary";
 import { STACK } from "./hero.data";
 import { Availability } from "./Availability";
@@ -46,7 +47,7 @@ export const Hero = async () => {
             className="inline-flex items-center gap-4 rounded-full bg-accent px-7 py-4 font-semibold text-background transition-all hover:bg-accent-hover hover:gap-6"
           >
             {hero.cta}
-            <span aria-hidden="true">↗</span>
+            <FiArrowUpRight aria-hidden="true" className="size-5" />
           </a>
         </div>
 

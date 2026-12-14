@@ -1,4 +1,4 @@
-import { FiGithub, FiPackage } from "react-icons/fi";
+import { FiArrowUpRight, FiGithub, FiPackage } from "react-icons/fi";
 import { Tag } from "@/components/ui/Tag";
 import { getDictionary } from "@/i18n/getDictionary";
 import { FEATURED_PROJECT as P } from "./projects.data";
@@ -81,7 +81,7 @@ export const FeaturedProject = async () => {
               rel="noreferrer"
               className="inline-flex items-center gap-3 rounded-full bg-accent px-6 py-3 font-semibold text-background transition-all hover:gap-4 hover:bg-accent-hover"
             >
-              {t.npmCta} <span aria-hidden="true">↗</span>
+              {t.npmCta} <FiArrowUpRight aria-hidden="true" className="size-5" />
             </a>
             <a
               href={P.repoUrl}

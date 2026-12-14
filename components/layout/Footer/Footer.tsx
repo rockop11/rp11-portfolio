@@ -1,3 +1,4 @@
+import { FiArrowUp } from "react-icons/fi";
 import { getDictionary, getLocale } from "@/i18n/getDictionary";
 
 export const Footer = async () => {
@@ -11,8 +12,8 @@ export const Footer = async () => {
           <span className="text-accent">.</span>
         </span>
         <span>{t.builtWith}</span>
-        <a href="#home" className="transition-colors hover:text-accent">
-          {t.backToTop} ↑
+        <a href="#home" className="inline-flex items-center gap-1.5 transition-colors hover:text-accent">
+          {t.backToTop} <FiArrowUp aria-hidden="true" />
         </a>
       </div>
     </footer>
