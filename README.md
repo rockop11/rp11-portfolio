@@ -6,8 +6,7 @@
 
 Minimal, futuristic and bilingual (EN / ES). Built with the latest Next.js App Router.
 
-<!-- TODO: replace with the production URL after deploying -->
-🔗 **Live site:** _coming soon_ &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/rodrigo-m-ponce/) &nbsp;·&nbsp; [npm package](https://www.npmjs.com/package/rp11-id-generator)
+🔗 **Live site: [rodrigoponce.vercel.app](https://rodrigoponce.vercel.app)** &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/rodrigo-m-ponce/) &nbsp;·&nbsp; [npm package](https://www.npmjs.com/package/rp11-id-generator)
 
 ![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61DAFB)
