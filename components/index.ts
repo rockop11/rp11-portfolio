@@ -1,0 +1,7 @@
+export { Navbar } from './layout/Navbar/Navbar'
+export { Footer } from './layout/Footer/Footer'
+export { Hero } from './sections/Hero/Hero'
+export { Experience } from './sections/Experience/Experience'
+export { Projects } from './sections/Projects/Projects'
+export { About } from './sections/About/About'
+export { Contact } from './sections/Contact/Contact'
