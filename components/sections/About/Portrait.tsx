@@ -6,6 +6,19 @@ interface PortraitProps {
   caption: string;
 }
 
+/** Argentina flag. Inline SVG because Windows doesn't render flag emojis. */
+const FlagAR = () => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 16"
+    className="h-[0.85em] w-auto shrink-0 rounded-[2px]"
+  >
+    <rect width="24" height="16" fill="#74acdf" />
+    <rect y="5.33" width="24" height="5.34" fill="#fff" />
+    <circle cx="12" cy="8" r="1.9" fill="#f6b40e" />
+  </svg>
+);
+
 /**
  * Circular portrait with a slowly orbiting dashed ring.
  * Grayscale + lime tint on devices with hover; full color on hover / on touch screens.
@@ -49,7 +62,17 @@ export const Portrait = ({ alt, caption }: PortraitProps) => {
 
       <figcaption className="flex items-center gap-2 font-mono text-xs tracking-wider text-text-secondary">
         <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
-        {caption.toUpperCase()}
+        {/* "Buenos Aires, AR · GMT-3": flag goes right after the country code */}
+        {(() => {
+          const [place, ...rest] = caption.toUpperCase().split(" · ");
+          return (
+            <span className="inline-flex items-center gap-1.5">
+              {place}
+              <FlagAR />
+              {rest.length > 0 && ` · ${rest.join(" · ")}`}
+            </span>
+          );
+        })()}
       </figcaption>
     </figure>
   );

@@ -90,6 +90,7 @@ export const en = {
         location: "Buenos Aires",
         highlights: [
           "Built reusable components for a healthcare SaaS platform, implementing pixel-perfect interfaces from Figma designs within a Scrum team.",
+          "Built the HTML templates for the transactional emails that users received in their inbox.",
         ],
       },
     },

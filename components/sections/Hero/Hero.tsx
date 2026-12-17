@@ -2,6 +2,7 @@ import { FiArrowUpRight } from "react-icons/fi";
 import { getDictionary } from "@/i18n/getDictionary";
 import { STACK } from "./hero.data";
 import { Availability } from "./Availability";
+import { HeroMark } from "./HeroMark";
 
 export const Hero = async () => {
   const { hero } = await getDictionary();
@@ -16,7 +17,7 @@ export const Hero = async () => {
         aria-hidden="true"
         className="pointer-events-none absolute right-0 top-1/2 hidden -translate-y-1/2 select-none lg:block"
       >
-        <span className="hero-mark font-bold">RP</span>
+        <HeroMark />
       </div>
 
       <div className="relative z-10 flex w-full flex-col gap-10">

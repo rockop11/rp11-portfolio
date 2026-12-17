@@ -19,7 +19,7 @@ export const Experience = async () => {
         description={t.description}
       />
 
-      <ol className="flex flex-col border-t border-border">
+      <ol className="experience-list relative flex flex-col border-t border-border pl-5 md:pl-10">
         {EXPERIENCE.map((job, i) => {
           const { role, location, highlights } = t.items[job.id];
           return (
@@ -38,10 +38,10 @@ export const Experience = async () => {
                   {/* Title + chevron (chevron sits next to the title on mobile) */}
                   <div className="flex items-start justify-between gap-6 md:contents">
                     <div className="flex flex-col gap-1">
-                      <h3 className="text-2xl font-semibold tracking-tight transition-colors group-hover:text-accent">
+                      <h3 className="text-2xl font-semibold tracking-tight transition-[color,translate] duration-300 group-hover:text-accent motion-safe:group-hover:translate-x-1.5 motion-reduce:transition-none">
                         {role}
                       </h3>
-                      <p className="text-text-secondary">{job.company}</p>
+                      <p className="text-text-secondary transition-[color,translate] duration-300 group-hover:text-foreground motion-safe:group-hover:translate-x-1.5 motion-reduce:transition-none">{job.company}</p>
                     </div>
 
                     <span

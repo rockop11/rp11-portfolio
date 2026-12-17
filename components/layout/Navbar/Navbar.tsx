@@ -24,7 +24,10 @@ export const Navbar = async () => {
           <ul key={locale} className="hidden items-center gap-8 text-sm text-text-secondary md:flex motion-safe:animate-fade-in">
             {items.map(({ href, label }) => (
               <li key={href}>
-                <a href={href} className="transition-colors hover:text-accent">
+                <a
+                  href={href}
+                  className="relative py-1 transition-colors duration-300 hover:text-accent after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-accent after:transition-transform after:duration-300 after:ease-[cubic-bezier(0.22,1,0.36,1)] hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none"
+                >
                   {label}
                 </a>
               </li>

@@ -79,6 +79,28 @@ body {
   font-family: var(--font-geist-sans), sans-serif;
 }
 
+/* Custom cursor: thin grey ring with a green dot. Interactive elements turn the ring green.
+   SVG data URIs (hotspot at center); the keyword after the comma is the fallback. */
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%23a5a8b2' stroke-width='1'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23b8f36b'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+a,
+button,
+summary,
+[role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%23b8f36b' stroke-width='1.25'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23b8f36b'/%3E%3C/svg%3E") 16 16, pointer;
+}
+
+/* Over green surfaces or green text (CTA buttons, active language pill, "Ponce.", job
+   titles on hover, dates) a green cursor vanishes: go white. */
+a.bg-accent,
+a[aria-current="true"],
+.text-accent,
+.job-details h3 {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13.5' fill='none' stroke='%23ffffff' stroke-width='1.25'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23ffffff'/%3E%3C/svg%3E") 16 16, pointer;
+}
+
 ::selection {
   background: var(--accent);
   color: var(--background);
@@ -86,12 +108,44 @@ body {
 
 
 .hero-mark {
-  font-size: clamp(20rem, 35vw, 34rem);
-  line-height: 1;
-  letter-spacing: -0.12em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border);
+  /* Alto fijo por clamp(); el ancho sigue la proporción del viewBox de "RP" (1146/1005 ≈ 1.14) */
+  width: calc(clamp(15rem, 27vw, 26rem) * 1.14);
+  height: auto;
+  overflow: visible;
+}
+
+.hero-mark-base {
+  stroke: var(--border);
+  stroke-width: 1.9;
   opacity: 0.45;
+}
+
+/* Estela: cada capa es un tramo del contorno que recorre la letra.
+   Con periodo (1 + trail) el loop es continuo. */
+.hero-mark-trail path {
+  stroke: var(--accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-opacity: 0.16;
+  stroke-dasharray: var(--trail) 1;
+  stroke-dashoffset: var(--trail);
+  animation: hero-trail 7s linear infinite;
+}
+
+.hero-mark-trail {
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 25%, transparent));
+}
+
+@keyframes hero-trail {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark-trail {
+    display: none;
+  }
 }
 
 .outline-number {
@@ -104,6 +158,44 @@ body {
 
 .group:hover .outline-number {
   -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Experience timeline: thin rail on the left that fills with accent as the list scrolls by. */
+.experience-list::before,
+.experience-list::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+}
+
+.experience-list::before {
+  background: var(--border);
+}
+
+.experience-list::after {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Scroll-driven (Chromium, Safari). Elsewhere the rail stays grey and static.
+   Range: list top reaches mid-viewport -> list bottom reaches mid-viewport. */
+@supports (animation-timeline: view()) {
+  .experience-list::after {
+    animation: timeline-fill linear both;
+    animation-timeline: view();
+    animation-range: cover 50vh cover calc(100% - 50vh);
+  }
+}
+
+@keyframes timeline-fill {
+  to {
+    transform: scaleY(1);
+  }
 }
 
 /* Experience accordion: animate <details> open/close where supported (Chromium 131+).

@@ -92,6 +92,7 @@ export const es: Dictionary = {
         location: "Buenos Aires",
         highlights: [
           "Desarrollé componentes reutilizables para una plataforma SaaS del sector salud, implementando interfaces pixel-perfect a partir de diseños de Figma dentro de un equipo Scrum.",
+          "Maquetué en HTML los templates de los mails transaccionales que recibían los usuarios en su casilla de correo.",
         ],
       },
     },

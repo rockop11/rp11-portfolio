@@ -52,6 +52,6 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "IHSA Emergencias",
     start: "2021-06",
     end: "2022-03",
-    stack: ["React", "Next.js", "TypeScript", "Figma", "Scrum"],
+    stack: ["React", "Next.js", "TypeScript", "HTML Email", "Figma", "Scrum"],
   },
 ];
