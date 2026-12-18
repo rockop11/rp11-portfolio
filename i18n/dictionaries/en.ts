@@ -66,6 +66,7 @@ export const en = {
           "Implemented a pixel-perfect Figma redesign of ~15 screens of a B2B SaaS platform with AI-powered document chat.",
           "Improved chat scrolling with Intersection Observer to load previous and new messages, handling histories of ~200 messages with Markdown and Excel files.",
           "Contributed to integrating third-party cloud document providers and reviewed pull requests.",
+          "Built the FAQ and Terms & Privacy pages of the marketing site in WordPress.",
         ],
       },
       casaDeMoneda: {

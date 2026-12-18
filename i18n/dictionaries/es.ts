@@ -68,6 +68,7 @@ export const es: Dictionary = {
           "Implementé el rediseño pixel-perfect en Figma de unas 15 pantallas de una plataforma SaaS B2B con chat de documentos con IA.",
           "Mejoré el scroll del chat con Intersection Observer para cargar mensajes previos y nuevos, soportando historiales de unos 200 mensajes con archivos Markdown y Excel.",
           "Colaboré en la integración de proveedores de documentos en la nube de terceros y revisé pull requests.",
+          "Desarrollé en WordPress las pantallas de FAQ y de Términos y Privacidad del sitio institucional.",
         ],
       },
       casaDeMoneda: {

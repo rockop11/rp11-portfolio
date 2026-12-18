@@ -31,7 +31,7 @@ export const EXPERIENCE: ExperienceItem[] = [
     company: "Niucore",
     start: "2025-07",
     end: "2025-12",
-    stack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI"],
+    stack: ["Next.js", "TypeScript", "Redux Toolkit", "Material UI", "WordPress"],
   },
   {
     id: "casaDeMoneda",
